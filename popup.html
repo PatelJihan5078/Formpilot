@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FormPilot</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge">✦</span>
+        <div>
+          <h1>FormPilot</h1>
+          <p class="subtitle" id="provider-pill">Checking config...</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-change-key" class="icon-btn" title="Set / Change API Key">🔑</button>
+        <button id="btn-settings" class="icon-btn" title="All Settings">⚙</button>
+      </div>
+    </header>
+
+    <div id="not-form-banner" class="notice notice-warn" hidden>
+      Open a <strong>Google Form</strong> (<code>docs.google.com/forms/...</code>) to scan and fill questions.
+    </div>
+
+    <section id="api-setup-card" class="setup-card" hidden>
+      <div class="setup-header">
+        <strong>🔑 Enter your AI API Key</strong>
+        <span class="setup-sub">Required to read questions & images and fill answers. Stored locally in your browser.</span>
+      </div>
+
+      <label class="field-label" for="setup-provider">Provider</label>
+      <select id="setup-provider">
+        <option value="gemini">Google Gemini (Recommended)</option>
+        <option value="openai">OpenAI / OpenAI-Compatible</option>
+      </select>
+
+      <div id="setup-openai-url-wrap" hidden>
+        <label class="field-label" for="setup-base-url">API Base URL</label>
+        <input id="setup-base-url" type="url" placeholder="https://api.openai.com/v1">
+      </div>
+
+      <label class="field-label" for="setup-api-key">API Key</label>
+      <input id="setup-api-key" type="password" placeholder="Paste your API key (e.g. AIza... or sk-...)" autocomplete="off">
+
+      <div class="setup-actions">
+        <button id="btn-save-key" type="button" class="primary-btn">Save API Key</button>
+        <button id="btn-cancel-key" type="button" class="secondary-btn" hidden>Cancel</button>
+      </div>
+    </section>
+
+    <section id="form-panel" hidden>
+      <div class="stats-row">
+        <div class="stat-chip">
+          <span class="stat-val" id="stat-questions">0</span>
+          <span class="stat-lbl">Questions</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-val" id="stat-images">0</span>
+          <span class="stat-lbl">Images</span>
+        </div>
+        <button id="btn-scan" class="secondary-btn" title="Re-scan current page">↻ Scan</button>
+      </div>
+
+      <div class="question-list" id="question-list"></div>
+
+      <label class="field-label" for="extra-context">Extra context / instructions (optional)</label>
+      <textarea
+        id="extra-context"
+        rows="2"
+        placeholder="e.g. Name: Alex, Email: alex@example.com, or paste reference notes..."
+      ></textarea>
+
+      <div class="actions">
+        <button id="btn-fill" class="primary-btn">✦ Auto-Fill Current Page</button>
+      </div>
+    </section>
+
+    <div id="status-bar" class="status-bar" hidden></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

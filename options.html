@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FormPilot Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="badge">✦</span>
+        <div>
+          <h1>FormPilot Settings</h1>
+          <p>Configure your multimodal AI provider for answering text & image questions in Google Forms.</p>
+        </div>
+      </div>
+    </header>
+
+    <form id="settings-form" class="card">
+      <div class="field">
+        <label for="provider">AI Provider</label>
+        <select id="provider">
+          <option value="gemini">Google Gemini (Vision + Text — Recommended)</option>
+          <option value="openai">OpenAI / OpenAI-Compatible (GPT-4o, OpenRouter, Ollama)</option>
+        </select>
+      </div>
+
+      <div id="gemini-section" class="provider-section">
+        <div class="field">
+          <label for="gemini-api-key">Gemini API Key</label>
+          <input id="gemini-api-key" type="password" placeholder="AIza..." autocomplete="off">
+          <small>Get a key from Google AI Studio (aistudio.google.com). Stored locally in your browser.</small>
+        </div>
+        <div class="field">
+          <label for="gemini-model">Gemini Model</label>
+          <input id="gemini-model" type="text" placeholder="gemini-3.5-flash-lite">
+          <small>Recommended multimodal models: <code>gemini-3.5-flash-lite</code> or <code>gemini-3.5-flash</code> (uses Gemini Interactions API).</small>
+        </div>
+      </div>
+
+      <div id="openai-section" class="provider-section" hidden>
+        <div class="field">
+          <label for="openai-base-url">API Base URL</label>
+          <input id="openai-base-url" type="url" placeholder="https://api.openai.com/v1">
+          <small>Examples: <code>https://api.openai.com/v1</code>, <code>https://openrouter.ai/api/v1</code>, or <code>http://localhost:11434/v1</code>.</small>
+        </div>
+        <div class="field">
+          <label for="openai-api-key">API Key</label>
+          <input id="openai-api-key" type="password" placeholder="sk-..." autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="openai-model">Model Name</label>
+          <input id="openai-model" type="text" placeholder="gpt-4o-mini">
+          <small>Use a vision-capable model (e.g., <code>gpt-4o-mini</code>, <code>gpt-4o</code>) to read question images.</small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="system-context">Default User Info / Instructions (Optional)</label>
+        <textarea
+          id="system-context"
+          rows="4"
+          placeholder="e.g., Name: Alex Rivera&#10;Email: alex@example.com&#10;Always keep short answers concise and accurate."
+        ></textarea>
+        <small>Sent with every form so personal fields or answering style preferences are filled automatically.</small>
+      </div>
+
+      <div class="field checkbox-field">
+        <label class="checkbox-label">
+          <input id="show-page-button" type="checkbox">
+          <span>Show floating <strong>"✦ Fill Form"</strong> button on Google Forms pages</span>
+        </label>
+      </div>
+
+      <div class="footer-actions">
+        <button type="submit" class="save-btn">Save Settings</button>
+        <span id="save-status" class="save-status" hidden></span>
+      </div>
+    </form>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>
